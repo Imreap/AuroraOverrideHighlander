@@ -52,6 +52,84 @@ void left_auton(){
     //B. They take both If they take both, then just dont run anything else, otherwise (if the alliance doesnt get anything), run the following one of two choices: 
       //I. Take only one and score it on the neutral goal
       //II. Take both and score them on the alliance goal
+
+  //Skills
+  chassis.setHeading(0);
+  // sequence of actions for right auton
+  //toggle to our color
+  lift_up_to_position(17,true);
+  banshee();
+  lift_down_to_position(17, false);
+  //score preload in alliance
+  chassis.drive(-11);
+  chassis.turn(90);
+  chassis.drive(-13);
+  chassis.drive(1);
+  outtake();
+  wait(500, msec);
+  stop_intake_outtake();
+  chassis.drive(10);
+  chassis.turn(115);
+  chassis.drive(-17);
+  chassis.turn(90);
+  chassis.drive(-10);
+  chassis.turn(0);
+  lift_down_to_position(15, false);
+  chassis.drive(10);
+  for (int i=0; i<=3; i++){
+    intake();
+    wait(500, msec);
+    stop_intake_outtake();
+    lift_up_to_position(i*15, false);
+    chassis.drive(-5);
+    chassis.turn(-70);
+    chassis.drive(-20);
+    lift_down_to_position(i*15, true);
+    outtake();
+    wait(200, msec);
+    lift_up_to_position(i*15, true);
+    chassis.drive(20);
+    lift_down_to_position(i*15, false);
+    chassis.turn(0);
+    chassis.drive(5);
+  }
+  for (int i=0; i<=3; i++){
+    intake();
+    wait(500, msec);
+    stop_intake_outtake();
+    lift_up_to_position(i*15, false);
+    chassis.drive(-20);
+    chassis.turn(-90);
+    chassis.drive(-5);
+    lift_down_to_position(i*15, true);
+    outtake();
+    wait(200, msec);
+    lift_up_to_position(i*15, true);
+    chassis.drive(5);
+    lift_down_to_position(i*15, true);
+    chassis.turn(0);
+    chassis.drive(20);
+  }
+intake();
+wait(500, msec);
+stop_intake_outtake();
+lift_up_to_position(i*15, false);
+    chassis.drive(-20);
+chassis.turn(-90);
+    chassis.drive(-5);
+    lift_down_to_position(i*15, true);
+    outtake();
+    wait(200, msec);
+    lift_up_to_position(i*15, true);
+    chassis.drive(5);
+    lift_down_to_position(i*15, false);
+    chassis.turn(0);
+    chassis.drive(-10);
+    chassis.turn(-90);
+    chassis.drive(-5);
+    wait(100, msec);
+    chassis.drive(20);
+
 }
 
 void right_auton(){ 
