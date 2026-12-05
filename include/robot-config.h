@@ -58,11 +58,11 @@ const int GRABBER_PORT = -1;  // use unused port for the outtake motor
 
 const int LIFT_PORT1 = 18;
 const int LIFT_PORT2 = -19;  // use unused port for the second lift motor
-const int LIFT_SENSOR_PORT = UNUSED_PORT;  // use unused port for the lift rotation sensor
+const int BANSHEE_SENSOR_PORT = 13;  // use unused port for the lift rotation sensor
 const float LIFT_MAX_HEIGHT = 0;  // the max lift position is not set
 
-const int ROLLER_PORT = -11;  //intake port
-const int BANSHEE_PORT = -9;  //banshee port
+const int ROLLER_PORT = -20;  //intake port
+const int BANSHEE_PORT = -15;  //banshee port
 const int OPTICAL_PORT = UNUSED_PORT;  // use unused port for the optical sensor
 
 const int NUMBER_OF_MOTORS = 2;

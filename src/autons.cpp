@@ -12,7 +12,8 @@
 
 // todo: add auton functions here
 void left_auton(){
-  chassis.setHeading(0);
+  lift_up_to_position(17,true);
+  /*chassis.setHeading(0);
   // sequence of actions for left auton
   //toggle to our color  // sequence of actions for right auton
   //toggle to our color
@@ -26,7 +27,7 @@ void left_auton(){
   //chassis.drive(1);
   outtake();
   wait(500, msec);
-  stop_intake_outtake();
+  stop_intake_outtake();*/
   //If the alliance takes neutral pins+cups, then one of two cases can happen
     //A. They take one, we take one
       //Assume they take the one near the center, then we need to check to see if we collide:
@@ -55,7 +56,7 @@ void left_auton(){
 
     
   //Skills
-  chassis.setHeading(0);
+  /*chassis.setHeading(0);
   lift_up_to_position(17,true);
   banshee();
   lift_down_to_position(17, false);
@@ -91,7 +92,7 @@ void left_auton(){
     chassis.turn(0);
     chassis.drive(5);
   }
-  for (int i=0; i<=3; i++){
+  for (int i=1; i<=4; i++){
     intake();
     wait(500, msec);
     stop_intake_outtake();
@@ -111,22 +112,22 @@ void left_auton(){
   intake();
   wait(500, msec);
   stop_intake_outtake();
-  lift_up_to_position(i*15, false);
+  lift_up_to_position(15, false);
   chassis.drive(-20);
   chassis.turn(-90);
   chassis.drive(-5);
-  lift_down_to_position(i*15, true);
+  lift_down_to_position(5*15, true);
   outtake();
   wait(200, msec);
-  lift_up_to_position(i*15, true);
+  lift_up_to_position(5*15, true);
   chassis.drive(5);
-  lift_down_to_position(i*15, false); 
+  lift_down_to_position(5*15, false); 
   chassis.turn(0);
   chassis.drive(-10);
   chassis.turn(-90);
   chassis.drive(-5);
   wait(100, msec);
-  chassis.drive(20);
+  chassis.drive(20);*/
 
 }
 

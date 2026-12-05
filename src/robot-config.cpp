@@ -110,7 +110,7 @@ motor grabberMotor = motor(numberToPort(GRABBER_PORT), ratio18_1, port_reverse(G
 motor liftMotor1 = motor(numberToPort(LIFT_PORT1), ratio18_1, port_reverse(LIFT_PORT1));
 motor liftMotor2 = motor(numberToPort(LIFT_PORT2), ratio18_1, port_reverse(LIFT_PORT2));
 motor_group liftMotor = motor_group(liftMotor1, liftMotor2);
-rotation liftSensor = rotation(numberToPort(LIFT_SENSOR_PORT), port_reverse(LIFT_SENSOR_PORT));
+rotation bansheeSensor = rotation(numberToPort(BANSHEE_SENSOR_PORT), port_reverse(BANSHEE_SENSOR_PORT));
 motor bansheeMotor = motor(numberToPort(BANSHEE_PORT), ratio18_1, port_reverse(BANSHEE_PORT));
 motor rollerMotor = motor(numberToPort(ROLLER_PORT), ratio18_1, port_reverse(ROLLER_PORT));
 optical rollerOptical = optical(numberToPort(OPTICAL_PORT));
@@ -138,8 +138,8 @@ void setChassisDefaults()
  // chassis.setDistanceSensors(1, distance(numberToPort(FRONT_DISTANCE_PORT)));
  // chassis.setDistanceSensors(3, distance(numberToPort(BACK_DISTANCE_PORT)));
   liftMotor.setPosition(0, degrees);
-  if (liftSensor.installed()) {
-    liftSensor.setPosition(0, degrees);
+  if (bansheeSensor.installed()) {
+    bansheeSensor.setPosition(0, degrees);
   }
 }
 // ------------------------------------------------------------------------
@@ -147,24 +147,24 @@ void setChassisDefaults()
 // ------------------------------------------------------------------------
 
 void lift_up_to_position(int position, bool wait){
-  liftMotor.spinFor(forward, position*100, degrees, 100, velocityUnits::pct, wait);
+  liftMotor.spinFor(forward, position*20, degrees, 100, velocityUnits::pct, wait);
   
 }
 void lift_down_to_position(int position, bool wait){
-  liftMotor.spinFor(reverse, position*100, degrees, 100, velocityUnits::pct, wait);
+  liftMotor.spinFor(reverse, position*20, degrees, 100, velocityUnits::pct, wait);
 
 }
 
 void banshee(){
   if(bansheemode==0){
-    while (bansheeMotor.position(degrees) < 320){
+    while (bansheeSensor.position(degrees) < 320){
    bansheeMotor.spin(forward, 12, volt);
    wait(20, msec);
     }
     bansheeMotor.stop(hold);
     bansheemode=1;
   }else {
-    while (bansheeMotor.position(degrees) > 0){
+    while (bansheeSensor.position(degrees) > 0){
    bansheeMotor.spin(forward, -12, volt);
    wait(20, msec);
     }
@@ -185,7 +185,7 @@ void stop_intake_outtake(){
   rollerMotor.stop(coast);
 }
 void banshee45(){
-  while (bansheeMotor.position(degrees) > 170){
+  while (bansheeSensor.position(degrees) > 170){
    bansheeMotor.spin(forward, -12, volt);
    wait(20, msec);
   }
@@ -199,8 +199,8 @@ void banshee45(){
 
 float getLiftPosition(bool printPosition) {
   float p = liftMotor.position(degrees); //If no rotation sensor use motor encoder
-  if ( liftSensor.installed()){
-    p = liftSensor.position(degrees);
+  if ( bansheeSensor.installed()){
+    p = bansheeSensor.position(degrees);
   }
   if (printPosition) {
     char msg[30];
@@ -297,22 +297,28 @@ void buttonUpFunction() {
   }*/
 void buttonXFunction() {
   if (bansheemode==0){
-    while (bansheeMotor.position(degrees) < 340){
-   bansheeMotor.spin(forward, 12, volt);
+    bansheeSensor.setPosition(0, degrees);
+    while (bansheeSensor.position(degrees) < 340){
+   bansheeMotor.spin(forward, 6, volt);
    wait(20, msec);
  }
  bansheeMotor.stop(hold);
  bansheemode=1;
+  grabberMotor.spin(forward,2,volt);
+
   }
   else{
-    while (bansheeMotor.position(degrees) > 0){
-   bansheeMotor.spin(forward, -12, volt);
+    while (bansheeSensor.position(degrees) > 10){
+   bansheeMotor.spin(forward, -6, volt);
    wait(20, msec);
   }
   bansheeMotor.stop(hold);
  bansheemode=0;
+  bansheeSensor.setPosition(0, degrees);
+  grabberMotor.stop(hold);
+  }
 }
-}
+
 void buttonLeftFunction() {
   grabberMotor.spin(forward, 10, volt);
   rollerMotor.spin(forward, 10, volt);
@@ -366,9 +372,9 @@ void buttonR1Function() {
    grabberMotor.spin(forward, 12, volt);
  }
   rollerMotor.stop(coast);
-   liftMotor.spin(forward, 12, volt);
+   liftMotor.spin(forward, 3, volt);
   wait(300,msec);
- while (bansheeMotor.position(degrees) < 340){
+ while (bansheeSensor.position(degrees) < 340){
    bansheeMotor.spin(forward, 4, volt);
    wait(20, msec);
  }
