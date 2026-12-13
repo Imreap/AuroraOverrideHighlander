@@ -30,7 +30,7 @@ private:
   float driveKp = 1.5, driveKi = 0, driveKd = 10, driveStarti = 0;
 
   // drive exit conditions.
-  float driveSettleError = 1, driveSettleTime = 300, driveTimeout = 1500;
+  float driveSettleError = 0.25, driveSettleTime = 300, driveTimeout = 1500;
 
   // PID constants for maintaining heading while driving.
   float headingKp = 0.4, headingKd = 1;

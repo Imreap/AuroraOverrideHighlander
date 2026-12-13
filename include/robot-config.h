@@ -51,7 +51,7 @@ const int DRIVE_MODE = 1;  //1 = double arcade, 2 = tank
 const bool LEFT_RIGHT_STICK_SWAP = false;
 const int SPEED_LIMIT = 100; // drive speed limit when lift is at max height, set to 100 if no speed reduction is needed
 
-const int INERTIAL_PORT = 2;  //use unused negative port number to skip inertial sensor setup
+const int INERTIAL_PORT = 10;  //use unused negative port number to skip inertial sensor setup
 const int INERTIAL_SCALE = 360;
 
 const int GRABBER_PORT = -1;  // use unused port for the outtake motor
@@ -83,6 +83,7 @@ void banshee45();
 void intake();
 void outtake();
 void stop_intake_outtake();
+void matchload();
 
 // ------------------------------------------------------------------------
 //              System setup

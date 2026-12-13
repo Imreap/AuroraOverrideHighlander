@@ -157,7 +157,7 @@ void lift_down_to_position(int position, bool wait){
 
 void banshee(){
   if(bansheemode==0){
-    while (bansheeSensor.position(degrees) < 320){
+    while (bansheeSensor.position(degrees) < 290){
    bansheeMotor.spin(forward, 12, volt);
    wait(20, msec);
     }
@@ -177,17 +177,19 @@ void intake(){
   rollerMotor.spin(forward, 10, volt);
 }
 void outtake(){
-  grabberMotor.spin(reverse, 10, volt);
-  rollerMotor.spin(reverse, 10, volt);
+  grabberMotor.spin(reverse, 3, volt);
+  rollerMotor.spin(reverse, 3, volt);
 }
 void stop_intake_outtake(){
   grabberMotor.stop(coast);
   rollerMotor.stop(coast);
 }
 void banshee45(){
-  while (bansheeSensor.position(degrees) > 170){
+  int timeout=0;
+  while (bansheeSensor.position(degrees) > 250|| timeout>1000){
    bansheeMotor.spin(forward, -12, volt);
    wait(20, msec);
+   timeout+=20;
   }
   bansheeMotor.stop(hold);
   bansheemode=0;
@@ -262,7 +264,23 @@ void dropLiftToGround()
     wait(30, msec);
   } 
 }
+void matchload(){
+  rollerMotor.spin(forward, 12, volt);
+   grabberMotor.spin(forward, 12, volt);
+   wait(2000,msec);
+  rollerMotor.stop(coast);
+   liftMotor.spin(forward, 8, volt);
+  wait(300,msec);
+ while (bansheeSensor.position(degrees) < 340){
+   bansheeMotor.spin(forward, 4, volt);
+   wait(20, msec);
+ }
 
+ grabberMotor.spin(forward,2,volt);
+ bansheeMotor.stop(hold);
+ liftMotor.stop(hold);
+ bansheemode=1;
+}
 
 
 // ------------------------------------------------------------------------
@@ -372,7 +390,7 @@ void buttonR1Function() {
    grabberMotor.spin(forward, 12, volt);
  }
   rollerMotor.stop(coast);
-   liftMotor.spin(forward, 3, volt);
+   liftMotor.spin(forward, 8, volt);
   wait(300,msec);
  while (bansheeSensor.position(degrees) < 340){
    bansheeMotor.spin(forward, 4, volt);
