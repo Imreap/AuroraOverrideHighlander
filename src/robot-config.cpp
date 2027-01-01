@@ -73,7 +73,7 @@ void usercontrol(void) {
       if (liftMotor.position(degrees) >= 1000) {
               chassis.controlArcade(throttle/1.8, turn/1.2);
       } else {
-        chassis.controlArcade(throttle, turn);
+        chassis.controlArcade(throttle*1.2, turn*1.2);
       }
       break;
     case 0: // single arcade
@@ -389,7 +389,7 @@ void buttonR1Function() {
    rollerMotor.spin(forward, 12, volt);
    grabberMotor.spin(forward, 12, volt);
  }
-  rollerMotor.stop(coast);
+  /*rollerMotor.stop(coast);
    liftMotor.spin(forward, 8, volt);
   wait(300,msec);
  while (bansheeSensor.position(degrees) < 340){
@@ -400,7 +400,9 @@ void buttonR1Function() {
  grabberMotor.spin(forward,2,volt);
  bansheeMotor.stop(hold);
  liftMotor.stop(hold);
- bansheemode=1;
+ bansheemode=1;*/
+  rollerMotor.stop(coast);
+  grabberMotor.spin(forward,2,volt);
 }
 void buttonR2Function() {
  while (controller1.ButtonR2.pressing()) {

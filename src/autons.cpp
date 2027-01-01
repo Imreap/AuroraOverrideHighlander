@@ -353,6 +353,8 @@ void showAutonMenu() {
   }
 }
 
+// This function prints a message to the Controller screen.
+
 // This function is a thread that runs in the background to remind the driver of the end game.
 void endgameTimer() {
   // Waits until the end game starts.
