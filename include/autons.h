@@ -3,7 +3,10 @@
 
 void left_auton();
 void right_auton();
+void front_auton();
+void side_auton();
 void skill();
+void newskill();
 
 extern int skillStep;
 // ------------------------------------------------------------------------

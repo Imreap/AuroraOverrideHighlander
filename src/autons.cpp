@@ -12,60 +12,413 @@
 
 // todo: add auton functions here
 void left_auton(){
-  chassis.setHeading(0);
+  
+  //lift_up_to_position(17,true);
+  /*chassis.setHeading(0);
   // sequence of actions for left auton
   //toggle to our color  // sequence of actions for right auton
   //toggle to our color
-  lift_up_to_position(17,true);
+  lift_up_to_position(25,true);
   banshee();
-  lift_down_to_position(17, false);
+  lift_down_to_position(25, false);
   //score preload in alliance
-  chassis.drive(-11);
+  
+  chassis.drive(-5);
+  chassis.drive(6);
+  chassis.drive(-5);
+  chassis.drive(5);
+
+  chassis.drive(-11.5);
   chassis.turn(-90);
-  chassis.drive(-12);
+  chassis.drive(-10);
+  chassis.driveWithVoltage(-4, -4);
+        wait(300, msec);
+      chassis.stop(hold);
+  
   //chassis.drive(1);
   outtake();
   wait(500, msec);
-  stop_intake_outtake();
+  stop_intake_outtake();*/
+ 
   //If the alliance takes neutral pins+cups, then one of two cases can happen
     //A. They take one, we take one
       //Assume they take the one near the center, then we need to check to see if we collide:
       //Assume they take the one farther from the center, then we need to check to see if we collide:
-      // lift_up_to_position(15, false);
-      // chassis.drive(8);
-      // chassis.turn(-45);
-      // chassis.drive(-16);
-      // intake();
-      // lift_down_to_position(15, true);
-      // banshee45();
-      // wait(800, msec);
-      // banshee();
-      // lift_up_to_position(10, false);
-      // chassis.drive(17);
-      // chassis.turn(-90);
-      // chassis.drive(-10);
-      // lift_down_to_position(5, true);
-      // outtake();
-      // lift_up_to_position(5, false);
+      /*lift_up_to_position(10, false);
+      chassis.drive(11);
+      chassis.turn(-45);
+      chassis.drive(-17.5);
+      intake();
+      lift_down_to_position(10, true);
+      wait(100, msec);
+      banshee45();
+      wait(800, msec);
+      banshee();
+      stop_intake_outtake();
+      lift_up_to_position(10, false);
+      chassis.drive(16);
+      chassis.turn(-90);
+      chassis.drive(-10);
+      chassis.driveWithVoltage(-4, -4);
+      wait(300, msec);
+      chassis.stop(hold);
+      lift_down_to_position(5, true);
+      outtake();
+            wait(300, msec);
+
+      lift_up_to_position(10, false);*/
     //If we collide, either add waits, tell them to add waits, or eitther of us dont run depending on the case of the consistency of the autons between us and them. The autons to take both is below. Do note auton is already near 15 seconds
 
     //B. They take both If they take both, then just dont run anything else, otherwise (if the alliance doesnt get anything), run the following one of two choices: 
       //I. Take only one and score it on the neutral goal
       //II. Take both and score them on the alliance goal
+
+    
+
+
+
+  //Skills
+  chassis.setHeading(-180);
+  // sequence of actions for right auton
+  //toggle to our color
+  /*lift_up_to_position(25,true);
+  banshee();
+  lift_down_to_position(25, false);
+  //score preload in alliance
+  chassis.drive(-5);
+  chassis.drive(5.5);
+  chassis.drive(-5);
+  chassis.drive(5.5);
+
+  chassis.drive(-11);
+  chassis.turn(0);
+  chassis.drive(-10);
+  chassis.driveWithVoltage(-4, -4);
+      wait(300, msec);
+      chassis.stop(hold);
+  outtake();
+  wait(500, msec);
+  stop_intake_outtake();
+  chassis.drive(5);
+  chassis.turn(90);
+  chassis.drive(30, 12, 225, 7, 0);
+  chassis.drive(16);
+  chassis.drive(18, 6, 270, 3, 0);
+  banshee();
+  //lift_down_to_position(15, false);
+  //chassis.drive(10);
+  */
+  /*for (int i=1; i<=3; i++){
+    matchload();
+    lift_down_to_position(5, false);
+    chassis.drive(-10);
+    lift_up_to_position(i*12, false);
+    chassis.turn(182);
+    chassis.drive(-18);
+    chassis.driveWithVoltage(-4, -4);
+        wait(500, msec);
+      chassis.stop(hold);
+  
+    lift_down_to_position(i*2, true);
+    outtake();
+    wait(500, msec);
+    chassis.drive(18);
+    lift_down_to_position(i*12, false);
+    banshee();
+    chassis.turn(-92);
+    chassis.drive(10);
+    chassis.driveWithVoltage(4, 4);
+        wait(300, msec);
+      chassis.stop(hold);
+  
+      chassis.setHeading(-90);
+  }
+      matchload();
+    lift_down_to_position(5, false);
+    chassis.drive(-10);
+    lift_up_to_position(i*12, false);
+    chassis.turn(182);
+    chassis.drive(-18);
+    chassis.driveWithVoltage(-4, -4);
+        wait(500, msec);
+      chassis.stop(hold);
+  
+    lift_down_to_position(i*2, true);
+    outtake();
+    wait(500, msec);
+        lift_down_to_position(i*12, false);
+    banshee();*/
+        chassis.drive(10);
+
+    chassis.turn(-135);
+        chassis.drive(-32);
+
+
+
+  
+  
+
+}
+
+void front_auton(){
+  chassis.setHeading(0);
+  lift_up_to_position(25, false);
+  wait(500, msec);
+  bansheeMotor.spinFor(forward, 330, degrees,  100, velocityUnits::pct, false);
+  chassis.drive(-16.5, 8);
+  chassis.turn(90);
+  lift_down_to_position(25, false);
+  chassis.drive(-11.5);
+  outtake();
+  wait(600, msec);
+  stop_intake_outtake(); 
+
+  //2nd pin
+  // (for testing) bansheeMotor.spinFor(forward, 210, degrees,  100, velocityUnits::pct, false);
+  //2nd pin
+  //bansheeMotor.spinFor(forward, 210, degrees,  100, velocityUnits::pct, false);
+  lift_up_to_position(10, false);
+  chassis.drive(7);
+  chassis.turn(35);
+  chassis.drive(-20);
+  lift_down_to_position(10, true);
+  bansheeMotor.spinFor(forward, -80, degrees,  100, velocityUnits::pct, true);
+  intake();
+  wait(500, msec);
+  stop_intake_outtake(); 
+  bansheeMotor.spinFor(forward, 80, degrees,  100, velocityUnits::pct, false); 
+  lift_up_to_position(17, false);
+  chassis.drive(22, 35, 2);
+  chassis.turn(90, 10, 3);
+  chassis.drive(-8, 90, 2);
+  lift_down_to_position(4, false);
+  wait(300, msec);
+  outtake();
+  wait(500, msec);
+  stop_intake_outtake();
+
+
+
+
+  // hit the wall and toggle
+  chassis.drive(12, 0, 3);
+  lift_down_to_position(13, false);
+  chassis.turn(0, 10, 5);
+  chassis.driveWithVoltage(8, 8);
+  wait(375, msec);
+  chassis.stop(coast);
+
+  wait(100, msec);
+  chassis.driveWithVoltage(-8, -8);
+  wait(300, msec);
+  chassis.stop(hold);
+  wait(100, msec);
+  chassis.driveWithVoltage(8, 8);
+  wait(200, msec);
+  chassis.stop(coast);
+  wait(100, msec);
+  chassis.driveWithVoltage(-10, -10);
+  wait(300, msec);
+  chassis.stop(coast);
+  
+}
+
+void side_auton(){
+  chassis.setHeading(0);
+  lift_up_to_position(25, false);
+  wait(500, msec);
+  bansheeMotor.spinFor(forward, 330, degrees,  100, velocityUnits::pct, false);
+  chassis.drive(-16, 8);
+  chassis.turn(-90);
+  lift_down_to_position(25, false);
+  chassis.drive(-11.5);
+  outtake();
+  wait(800, msec);
+  //switch back to 600
+  stop_intake_outtake();
+
+ // return;
+  
+
+  //2nd pin
+  // (for testing) bansheeMotor.spinFor(forward, 210, degrees,  100, velocityUnits::pct, false);
+  //2nd pin
+  //bansheeMotor.spinFor(forward, 210, degrees,  100, velocityUnits::pct, false);
+  
+  /*
+  lift_up_to_position(10, false);
+  chassis.drive(8);
+  chassis.turn(-35);
+  chassis.drive(-19.5);
+  lift_down_to_position(10, true);
+  bansheeMotor.spinFor(forward, -100, degrees,  100, velocityUnits::pct, false);
+
+  intake();
+  wait(500, msec);
+  stop_intake_outtake(); 
+  bansheeMotor.spinFor(forward, 100, degrees,  100, velocityUnits::pct, false); 
+  lift_up_to_position(17, false);
+  intake();
+  chassis.drive(22, -35, 2);
+  chassis.turn(-90, 10, 3);
+  chassis.drive(-9, -90, 2);
+  stop_intake_outtake();
+  wait(100, msec);
+  lift_down_to_position(4, false);
+  outtake();
+  wait(500, msec);
+  stop_intake_outtake();
+  */
+  
+
+
+
+
+
+  // hit the wall and toggle
+  chassis.drive(12, 0, 3);
+  //lift_down_to_position(13, false); //add back
+  chassis.turn(0, 10, 5);
+  chassis.driveWithVoltage(7, 8);
+  wait(400, msec);
+  chassis.stop(coast);
+
+  //gjkgk
+
+  wait(100, msec);
+  chassis.driveWithVoltage(-6, -8);
+  wait(400, msec);
+  chassis.stop(hold);
+  wait(300, msec);
+  chassis.driveWithVoltage(6, 8);
+  wait(275, msec);
+  chassis.stop(coast);
+  wait(100, msec);
+  chassis.driveWithVoltage(-10, -10);
+  wait(400, msec);
+  chassis.stop(coast);
+  
+}
+
+void newskill(){
+  chassis.setHeading(0);
+  lift_up_to_position(25,true);
+  wait(250, msec);
+  lift_down_to_position(25, false);
+  chassis.drive(-7, 10);
+  chassis.drive(7, 10);
+  chassis.drive(-7, 10);
+  chassis.drive(8, 10);
+  bansheeMotor.spinFor(forward, 320, degrees,  100, velocityUnits::pct, false);
+  chassis.drive(-16.5, 8);
+  chassis.turn(90);
+  chassis.drive(-11.5);
+  outtake();
+  wait(600, msec);
+  stop_intake_outtake();
+  //get to matchload
+  chassis.drive(15);
+  bansheeMotor.spinFor(forward, -330, degrees,  100, velocityUnits::pct, false);
+  chassis.turn(135);
+  chassis.drive(-16);
+  chassis.turn(90);
+  chassis.drive(-22);
+  chassis.turn(45);
+  chassis.drive(-17);
+  chassis.turn(90);
+  chassis.drive(-16);
+  chassis.turn(0);
+  
+  chassis.drive(20);
+ 
+ //#1
+  matchload();
+    //lift_down_to_position(5, false);
+    chassis.drive(-16);
+    lift_up_to_position(5, true);
+    chassis.turn(-90);
+    chassis.drive(-20);
+    chassis.driveWithVoltage(-4, -4);
+        wait(1000, msec);
+      chassis.stop(hold);
+  
+    lift_down_to_position(3, true);
+    outtake();
+    wait(500, msec);
+    chassis.drive(27);
+    lift_down_to_position(17, false);
+    banshee();
+    chassis.turn(0);
+    chassis.drive(18);
+    chassis.driveWithVoltage(4, 4);
+        wait(300, msec);
+      chassis.stop(hold);
+    
+//#2
+
+  matchload();
+    chassis.drive(-16);
+    lift_up_to_position(15, true);
+    chassis.turn(-90);
+    chassis.drive(-20);
+    chassis.driveWithVoltage(-4, -4);
+        wait(1000, msec);
+      chassis.stop(hold);
+  
+    lift_down_to_position(3, true);
+    outtake();
+    wait(500, msec);
+    chassis.drive(27);
+    lift_down_to_position(27, false);
+    banshee();
+    chassis.turn(0);
+    chassis.drive(18);
+    chassis.driveWithVoltage(4, 4);
+        wait(300, msec);
+      chassis.stop(hold);
+//#3
+
+  matchload();
+    chassis.drive(-16);
+    lift_up_to_position(25, true);
+    chassis.turn(-90);
+    chassis.drive(-20);
+    chassis.driveWithVoltage(-4, -4);
+        wait(1000, msec);
+      chassis.stop(hold);
+  
+    lift_down_to_position(5, true);
+    outtake();
+    wait(500, msec);
+
+    
+    chassis.drive(10);
+    lift_down_to_position(35, false);
+    banshee();
+    chassis.turn(-45);
+    chassis.drive(-50);
 }
 
 void right_auton(){ 
   chassis.setHeading(-90);
   // sequence of actions for right auton
   //toggle to our color
-  lift_up_to_position(17,true);
+  lift_up_to_position(25,true);
   banshee();
-  lift_down_to_position(17, false);
+  lift_down_to_position(25, false);
   //score preload in alliance
-  chassis.drive(-11);
+  chassis.drive(-5);
+  chassis.drive(5);
+  chassis.drive(-5);
+  chassis.drive(5);
+
+  chassis.drive(-10);
   chassis.turn(0);
-  chassis.drive(-13);
-  chassis.drive(1);
+  chassis.drive(-10);
+  chassis.driveWithVoltage(-4, -4);
+      wait(300, msec);
+      chassis.stop(hold);
+      lift_down_to_position(5, true);
   outtake();
   wait(500, msec);
   stop_intake_outtake();
@@ -73,7 +426,7 @@ void right_auton(){
   //A. They take one, we take one
       //Assume they take the one near the center, then we need to check to see if we collide:
       //Assume they take the one farther from the center, then we need to check to see if we collide:
-  lift_up_to_position(15, false);
+  /*lift_up_to_position(15, false);
   chassis.drive(10);
   chassis.turn(-45);
   chassis.drive(-17);
@@ -88,7 +441,7 @@ void right_auton(){
   chassis.drive(-7);
   lift_down_to_position(12, true);
   outtake();
-  lift_up_to_position(5, false);
+  lift_up_to_position(5, false);*/
   //B. They take both If they take both, then just dont run anything else,  otherwise (if the alliance doesnt get anything), run the following one of two choices: 
       //I. Take only one and score it on the neutral goal
       //II. Take both and score them on the alliance goal
@@ -96,8 +449,11 @@ void right_auton(){
 
 // The names of the autonomous routines to be displayed in the menu.
 char const * autonMenuText[] = {
+  "Right",
   "Left",
-  "Right"
+  "front",
+  "side",
+  "skills"
 };
 
 
@@ -105,10 +461,19 @@ char const * autonMenuText[] = {
 void runAutonItem() {
   switch (currentAutonSelection) {
   case 0:
-    left_auton();
+    right_auton();
     break;  
   case 1:
-    right_auton();
+    left_auton();
+    break;  
+  case 2:
+    front_auton();
+    break;  
+  case 3:
+    side_auton();
+    break;
+  case 4:
+    newskill();
     break;  
   }
 }

@@ -107,10 +107,10 @@ void usercontrol(void) {
 //        Other subsystems: motors, & sensors
 // ------------------------------------------------------------------------
 motor grabberMotor = motor(numberToPort(GRABBER_PORT), ratio18_1, port_reverse(GRABBER_PORT));
-motor liftMotor1 = motor(numberToPort(LIFT_PORT1), ratio18_1, port_reverse(LIFT_PORT1));
-motor liftMotor2 = motor(numberToPort(LIFT_PORT2), ratio18_1, port_reverse(LIFT_PORT2));
+motor liftMotor1 = motor(numberToPort(LIFT_PORT1), ratio36_1, port_reverse(LIFT_PORT1));
+motor liftMotor2 = motor(numberToPort(LIFT_PORT2), ratio36_1, port_reverse(LIFT_PORT2));
 motor_group liftMotor = motor_group(liftMotor1, liftMotor2);
-rotation liftSensor = rotation(numberToPort(LIFT_SENSOR_PORT), port_reverse(LIFT_SENSOR_PORT));
+rotation bansheeSensor = rotation(numberToPort(BANSHEE_SENSOR_PORT), port_reverse(BANSHEE_SENSOR_PORT));
 motor bansheeMotor = motor(numberToPort(BANSHEE_PORT), ratio18_1, port_reverse(BANSHEE_PORT));
 motor rollerMotor = motor(numberToPort(ROLLER_PORT), ratio18_1, port_reverse(ROLLER_PORT));
 optical rollerOptical = optical(numberToPort(OPTICAL_PORT));
@@ -138,8 +138,8 @@ void setChassisDefaults()
  // chassis.setDistanceSensors(1, distance(numberToPort(FRONT_DISTANCE_PORT)));
  // chassis.setDistanceSensors(3, distance(numberToPort(BACK_DISTANCE_PORT)));
   liftMotor.setPosition(0, degrees);
-  if (liftSensor.installed()) {
-    liftSensor.setPosition(0, degrees);
+  if (bansheeSensor.installed()) {
+    bansheeSensor.setPosition(0, degrees);
   }
 }
 // ------------------------------------------------------------------------
@@ -147,24 +147,24 @@ void setChassisDefaults()
 // ------------------------------------------------------------------------
 
 void lift_up_to_position(int position, bool wait){
-  liftMotor.spinFor(forward, position*100, degrees, 100, velocityUnits::pct, wait);
+  liftMotor.spinFor(forward, position*20, degrees, 100, velocityUnits::pct, wait);
   
 }
 void lift_down_to_position(int position, bool wait){
-  liftMotor.spinFor(reverse, position*100, degrees, 100, velocityUnits::pct, wait);
+  liftMotor.spinFor(reverse, position*20, degrees, 100, velocityUnits::pct, wait);
 
 }
 
 void banshee(){
   if(bansheemode==0){
-    while (bansheeMotor.position(degrees) < 320){
+    while (bansheeSensor.position(degrees) < 290){
    bansheeMotor.spin(forward, 12, volt);
    wait(20, msec);
     }
     bansheeMotor.stop(hold);
     bansheemode=1;
   }else {
-    while (bansheeMotor.position(degrees) > 0){
+    while (bansheeSensor.position(degrees) > 0){
    bansheeMotor.spin(forward, -12, volt);
    wait(20, msec);
     }
@@ -177,17 +177,19 @@ void intake(){
   rollerMotor.spin(forward, 10, volt);
 }
 void outtake(){
-  grabberMotor.spin(reverse, 10, volt);
-  rollerMotor.spin(reverse, 10, volt);
+  grabberMotor.spin(reverse, 30, velocityUnits::pct);
+  rollerMotor.spin(reverse, 3, volt);
 }
 void stop_intake_outtake(){
   grabberMotor.stop(coast);
   rollerMotor.stop(coast);
 }
 void banshee45(){
-  while (bansheeMotor.position(degrees) > 170){
+  int timeout=0;
+  while (bansheeSensor.position(degrees) > 250|| timeout>1000){
    bansheeMotor.spin(forward, -12, volt);
    wait(20, msec);
+   timeout+=20;
   }
   bansheeMotor.stop(hold);
   bansheemode=0;
@@ -199,8 +201,8 @@ void banshee45(){
 
 float getLiftPosition(bool printPosition) {
   float p = liftMotor.position(degrees); //If no rotation sensor use motor encoder
-  if ( liftSensor.installed()){
-    p = liftSensor.position(degrees);
+  if ( bansheeSensor.installed()){
+    p = bansheeSensor.position(degrees);
   }
   if (printPosition) {
     char msg[30];
@@ -262,7 +264,23 @@ void dropLiftToGround()
     wait(30, msec);
   } 
 }
+void matchload(){
+  rollerMotor.spin(forward, 12, volt);
+   grabberMotor.spin(forward, 12, volt);
+   wait(2000,msec);
+  rollerMotor.stop(coast);
+   liftMotor.spin(forward, 8, volt);
+  wait(300,msec);
+ while (bansheeSensor.position(degrees) < 340){
+   bansheeMotor.spin(forward, 4, volt);
+   wait(20, msec);
+ }
 
+ grabberMotor.spin(forward,2,volt);
+ bansheeMotor.stop(hold);
+ liftMotor.stop(hold);
+ bansheemode=1;
+}
 
 
 // ------------------------------------------------------------------------
@@ -297,22 +315,28 @@ void buttonUpFunction() {
   }*/
 void buttonXFunction() {
   if (bansheemode==0){
-    while (bansheeMotor.position(degrees) < 340){
-   bansheeMotor.spin(forward, 12, volt);
+    bansheeSensor.setPosition(0, degrees);
+    while (bansheeSensor.position(degrees) < 340){
+   bansheeMotor.spin(forward, 6, volt);
    wait(20, msec);
  }
  bansheeMotor.stop(hold);
  bansheemode=1;
+  grabberMotor.spin(forward,2,volt);
+
   }
   else{
-    while (bansheeMotor.position(degrees) > 0){
-   bansheeMotor.spin(forward, -12, volt);
+    while (bansheeSensor.position(degrees) > 10){
+   bansheeMotor.spin(forward, -6, volt);
    wait(20, msec);
   }
   bansheeMotor.stop(hold);
  bansheemode=0;
+  bansheeSensor.setPosition(0, degrees);
+  grabberMotor.stop(hold);
+  }
 }
-}
+
 void buttonLeftFunction() {
   grabberMotor.spin(forward, 10, volt);
   rollerMotor.spin(forward, 10, volt);
@@ -366,9 +390,9 @@ void buttonR1Function() {
    grabberMotor.spin(forward, 12, volt);
  }
   rollerMotor.stop(coast);
-   liftMotor.spin(forward, 12, volt);
+   liftMotor.spin(forward, 8, volt);
   wait(300,msec);
- while (bansheeMotor.position(degrees) < 340){
+ while (bansheeSensor.position(degrees) < 340){
    bansheeMotor.spin(forward, 4, volt);
    wait(20, msec);
  }
@@ -451,13 +475,61 @@ void quickTestCode()
   printControllerScreen("Running test...");
   // Write test code here:
 
-  chassis.setHeading(0);
+  
+  side_auton();
+  //#1
+  
 
-  lift_up_to_position(10, true);
-  wait(500, msec);
+  
+
+  
+  //#1
+  
+     /* matchload();
+    lift_down_to_position(5, false);
+    chassis.drive(-10);
+    lift_up_to_position(i*12, false);
+    chassis.turn(182);
+    chassis.drive(-18);
+    chassis.driveWithVoltage(-4, -4);
+        wait(500, msec);
+      chassis.stop(hold);
+  
+    lift_down_to_position(i*2, true);
+    outtake();
+    wait(500, msec);
+        lift_down_to_position(i*12, false);
+    banshee();
+        chassis.drive(10);
+
+    chassis.turn(-135);
+        chassis.drive(-32); */
+  
+ 
+/* chassis.setHeading(90);
+
+  //2nd pin
+  bansheeMotor.spinFor(forward, 210, degrees,  100, velocityUnits::pct, false);
+  lift_up_to_position(10, false);
+  chassis.drive(7);
+  chassis.turn(35);
+  chassis.drive(-20);
   lift_down_to_position(10, true);
+  bansheeMotor.spinFor(forward, -60, degrees,  100, velocityUnits::pct, true);
+  intake();
+  wait(500, msec);
+  stop_intake_outtake(); 
+  bansheeMotor.spinFor(forward, 60, degrees,  100, velocityUnits::pct, false); 
+  lift_up_to_position(17, false);
+  chassis.drive(21, 35, 2);
+  chassis.turn(90, 10, 3);
+  chassis.drive(-8, 90, 2);
+  outtake();
+  wait(500, msec);
+  stop_intake_outtake(); */
 
-
+  
+ 
 
 
   double t2 = Brain.Timer.time(sec);
